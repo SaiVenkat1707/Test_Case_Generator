@@ -1,0 +1,9 @@
+artifact:
+  # Postman collection variable `baseUrl` and generated REST Assured default
+  api-base-url: "http://localhost:8080"
+
+# Python AI microservice (semantic tests). Start with: uvicorn in ai-service/
+AI_SERVICE_URL: "http://127.0.0.1:8001"
+# LLM + critique can take many minutes on large OpenAPI specs (default 10 min read wait)
+AI_SERVICE_CONNECT_TIMEOUT_MS: 10000
+AI_SERVICE_READ_TIMEOUT_MS: 600000

@@ -1,0 +1,15 @@
+.idea/
+*.iml
+
+target/
+**/target/
+
+storage/
+
+**/.DS_Store
+
+ai-service/.venv/
+ai-service/__pycache__/
+ai-service/*.pyc
+
+*.log

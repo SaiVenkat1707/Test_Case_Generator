@@ -1,0 +1,49 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "RefRequestBody API",
+    "version": "1.0"
+  },
+  "components": {
+    "schemas": {
+      "CreateArticle": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 10
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/articles": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateArticle" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OK" },
+          "400": { "description": "Bad Request" },
+          "401": { "description": "Unauthorized" },
+          "405": { "description": "Method Not Allowed" },
+          "415": { "description": "Unsupported Media Type" },
+          "422": { "description": "Unprocessable Entity" }
+        }
+      }
+    }
+  }
+}
+

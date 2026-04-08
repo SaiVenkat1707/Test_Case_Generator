@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REST API Test Case Generator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">TC</span>
+        <div>
+          <p class="brand-title">Test Case Generator</p>
+          <p class="brand-subtitle">OpenAPI + LLM Workflow</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="btn btn-ghost" type="button">Toggle Dark Mode</button>
+        <span id="backendStatus" class="badge badge-neutral">Checking backend...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="hero">
+      <div>
+        <h1>REST API Test Case Generator</h1>
+        <p class="subtitle">Upload OpenAPI, generate rule + semantic tests, and export artifacts with coverage.</p>
+      </div>
+      <div class="step-pills">
+        <span class="step-pill">1. Upload</span>
+        <span class="step-pill">2. Generate</span>
+        <span class="step-pill">3. Export</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Step 1: Upload OpenAPI Spec</h2>
+      <p class="muted">Supported: <code>.json</code>, <code>.yaml</code>, <code>.yml</code></p>
+      <div class="row">
+        <input id="specFile" type="file" accept=".json,.yaml,.yml" />
+        <button id="uploadBtn" class="btn btn-primary">Upload</button>
+      </div>
+      <div id="uploadStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Step 2: Generate Tests</h2>
+      <div class="row">
+        <button id="generateBtn" class="btn btn-primary" disabled>Generate Tests</button>
+        <button id="refreshCoverageBtn" class="btn btn-secondary hidden">Refresh Coverage</button>
+      </div>
+      <div id="generateStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Step 3: Results</h2>
+      <div id="resultsEmpty" class="empty-state">No results yet. Upload a spec and click Generate.</div>
+
+      <div id="results" class="hidden">
+        <div class="metrics-grid">
+          <article class="metric">
+            <span class="metric-label">Spec ID</span>
+            <div class="spec-id-row">
+              <span id="specId" class="metric-value mono"></span>
+              <button id="copySpecIdBtn" class="btn btn-ghost btn-mini" type="button" title="Copy spec ID">Copy</button>
+            </div>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Total tests</span>
+            <span id="testCount" class="metric-value"></span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Rule-based</span>
+            <span id="ruleCount" class="metric-value"></span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Semantic</span>
+            <span id="semanticCount" class="metric-value"></span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Endpoint coverage</span>
+            <span id="endpointCoverage" class="metric-value"></span>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Response code coverage</span>
+            <span id="responseCoverage" class="metric-value"></span>
+          </article>
+        </div>
+
+        <div class="ai-strip">
+          <span class="muted">AI service:</span>
+          <span id="aiStatus" class="badge badge-neutral">unknown</span>
+          <span id="aiMessage" class="status inline-status"></span>
+        </div>
+
+        <div class="actions">
+          <a id="downloadLink" href="#" class="btn btn-success hidden" download>Download Tests ZIP</a>
+          <a id="coverageJsonLink" href="#" class="btn btn-secondary hidden" target="_blank" rel="noopener">Coverage JSON</a>
+          <a id="coverageHtmlLink" href="#" class="btn btn-secondary hidden" target="_blank" rel="noopener">Coverage HTML</a>
+        </div>
+
+        <h3>Tests Preview</h3>
+        <pre id="testsPreview"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
